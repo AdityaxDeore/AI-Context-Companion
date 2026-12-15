@@ -4,7 +4,7 @@
 
 This report documents manual compatibility testing of AI Context Companion v1.3.0 across seven AI providers.
 
-Testing focused on Chat Handoff, Code Handoff, checkpoint insertion, clearing generated handoff state, and usage tracking.
+Testing focused on provider detection, Chat Handoff, Code Handoff, checkpoint insertion, clearing generated handoff state, and usage tracking.
 
 All tests used synthetic conversation content and a sample Python project.
 
@@ -33,9 +33,33 @@ The following repository checks passed before manual compatibility testing:
 | `pnpm test` | PASS – 13 test files, 123 tests |
 | `pnpm run build` | PASS |
 
-These are baseline results from before documentation changes.
+These checks were also rerun after the documentation changes, and all three passed again.
 
-## 4. Chat Handoff Results
+## 4. Provider Detection Verification
+
+Provider detection was checked by opening each AI provider website, opening the Context Companion extension, and inspecting the provider label in the Improve interface.
+
+| Provider | Result | Observation |
+|---|---|---|
+| ChatGPT | PASS | Improve interface displayed `For chatgpt`. |
+| Claude | PASS | Improve interface displayed `For claude`. |
+| Gemini | PASS | Improve interface displayed `For gemini`. |
+| DeepSeek | PASS | Improve interface displayed `For deepseek`. |
+| Perplexity | PASS | Improve interface displayed `For perplexity`. |
+| Grok | PASS | Improve interface displayed `For grok`. |
+| Copilot | FAIL | Improve interface did not display the provider name. The behavior persisted after refreshing the page. |
+
+### Copilot detection observations
+
+- Copilot was tested in the same normal Chrome profile used for the other six providers.
+- Chrome extension site access was allowed for Copilot.
+- Refreshing the Copilot page did not resolve the missing provider label.
+- Filtering the DevTools Console for `Context Companion` and `chrome-extension` produced no visible messages.
+- The root cause was not established.
+
+The provider label was used as the observable indicator for this manual detection check. This result does not establish whether all internal provider-detection paths are failing.
+
+## 5. Chat Handoff Results
 
 | Provider | Result | Observation |
 |---|---|---|
@@ -67,7 +91,7 @@ These are baseline results from before documentation changes.
 
 **Actual result:** The Copilot interface opened, but the capsule was not inserted. The behavior was reproduced twice.
 
-## 5. Code Handoff Results
+## 6. Code Handoff Results
 
 ### Test project
 
@@ -119,7 +143,7 @@ The interface displayed `Parsed 1 files`, `0 secrets redacted`, and `skipped 1`.
 
 **Actual result:** The chat interface opened, but the code and handoff capsule were not transferred. The behavior was reproduced three times.
 
-## 6. Checkpoint Results
+## 7. Checkpoint Results
 
 Checkpoint insertion was tested using the synthetic Code Handoff project.
 
@@ -137,7 +161,7 @@ For the successful providers, checkpoint content appeared in the active chat's t
 
 Copilot's chat interface opened, but checkpoint content was not inserted. This failure was checked twice.
 
-## 7. Clear Button Results
+## 8. Clear Button Results
 
 **Result: PASS**
 
@@ -154,7 +178,7 @@ After clicking Clear:
 
 This indicates that Clear removed the generated handoff state while retaining the uploaded archive information shown in the interface.
 
-## 8. Usage Tracking
+## 9. Usage Tracking
 
 A synthetic ChatGPT prompt was used:
 
@@ -168,7 +192,13 @@ The extension displayed:
 
 Local turn tracking was observed working for this ChatGPT test. Other provider usage tracking was not verified in this test session.
 
-## 9. Issues and Observations
+## 10. Issues and Observations
+
+### Copilot provider detection
+
+The Improve interface did not display the Copilot provider label, even after refreshing the page and confirming extension site access.
+
+No matching extension-related messages were visible when filtering the DevTools Console. The root cause remains unknown.
 
 ### Reproducible Copilot insertion failure
 
@@ -193,24 +223,43 @@ Transferred capsule content was present, but some headings and sections appeared
 
 Gemini was inaccessible in the normal Chrome session due to an account access restriction. Testing succeeded in Incognito mode.
 
-## 10. Privacy and Test Data
+## 11. Privacy and Test Data
 
 - Only synthetic conversation content was used.
 - The Code Handoff test used a simple sample Python file.
 - No real API keys, credentials, or private project files were used.
 - Transferred messages were not intentionally sent to destination providers.
 
-## 11. Overall Summary
+## 12. Compatibility Matrix Review and Limitations
+
+The repository README documents compatibility for seven providers across Chat Handoff and the in-chat bar, local turn tracking, usage API/reply reader, and source code capture.
+
+Manual testing in this report covered provider labels in the Improve interface, Chat Handoff, Code Handoff, checkpoint insertion, Clear behavior, and a limited usage-tracking check.
+
+The following compatibility claims were not fully verified:
+
+- In-chat bar behavior was not separately tested.
+- Claude-specific usage API and reply-reader behavior were not tested.
+- Local turn tracking was observed only for ChatGPT.
+- Provider-specific source-code capture support was not independently compared against every README matrix entry.
+
+The README compatibility matrix was reviewed as the reference for the manual testing scope. Features not explicitly tested should be treated as unverified rather than confirmed supported or unsupported.
+
+## 13. Overall Summary
+
+Provider labels were observed for ChatGPT, Claude, Gemini, DeepSeek, Perplexity, and Grok in the Improve interface. Copilot's provider label was not displayed.
 
 The main handoff workflows were successfully tested across ChatGPT, Claude, Gemini, DeepSeek, Perplexity, and Grok.
 
-Copilot showed a reproducible insertion failure across Chat Handoff, Code Handoff, and Checkpoint testing.
+Copilot showed reproducible insertion failures across Chat Handoff, Code Handoff, and Checkpoint testing.
 
-The Clear operation behaved as expected in the tested scenario. Baseline compilation, automated tests, and production build also passed before documentation changes.
+The Clear operation behaved as expected in the tested scenario. ChatGPT local turn tracking was observed working. Other provider usage tracking and several README compatibility claims remain unverified.
 
-No implementation code was modified during this testing work.
+Compilation, automated tests, and production build passed both before and after the documentation changes.
 
-## 12. Scope and Limitations
+No application implementation code was modified during this testing work.
+
+## 14. Scope and Limitations
 
 This report records observed behavior for the tested browser, extension version, date, synthetic inputs, and provider sessions.
 
