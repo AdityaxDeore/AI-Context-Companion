@@ -21,7 +21,18 @@ The following providers are included in the manual compatibility tests:
 - [ ] Grok
 - [ ] Copilot
 
-## 3. Chat Handoff Testing
+## 3. Provider Detection Testing
+
+For each provider:
+
+- [ ] Open the provider website.
+- [ ] Open the Context Companion extension.
+- [ ] Select the Improve interface.
+- [ ] Verify that the displayed provider label matches the current provider.
+- [ ] Record PASS, FAIL, or UNTESTED.
+- [ ] Document any unexpected behavior and reproduction steps.
+
+## 4. Chat Handoff Testing
 
 For each provider:
 
@@ -37,7 +48,7 @@ For each provider:
 - [ ] Verify that the capsule is inserted into the message composer.
 - [ ] Confirm that the message is not sent automatically.
 
-## 4. Code Handoff Testing
+## 5. Code Handoff Testing
 
 Use a synthetic ZIP project containing `code-handoff-test/main.py`.
 
@@ -55,7 +66,7 @@ Use a synthetic ZIP project containing `code-handoff-test/main.py`.
 - [ ] Test transfer to Grok.
 - [ ] Test transfer to Copilot.
 
-## 5. Checkpoint Testing
+## 6. Checkpoint Testing
 
 - [ ] Click Checkpoint.
 - [ ] Verify that checkpoint content is inserted into the active chat composer.
@@ -63,7 +74,7 @@ Use a synthetic ZIP project containing `code-handoff-test/main.py`.
 - [ ] Test supported destination providers.
 - [ ] Record any provider-specific insertion failures.
 
-## 6. Clear Testing
+## 7. Clear Testing
 
 - [ ] Generate a Code Handoff capsule.
 - [ ] Click Clear.
@@ -72,14 +83,14 @@ Use a synthetic ZIP project containing `code-handoff-test/main.py`.
 - [ ] Verify that target provider controls disappear.
 - [ ] Record whether uploaded ZIP information remains visible.
 
-## 7. Usage Tracking
+## 8. Usage Tracking
 
 - [ ] Verify local turn tracking.
 - [ ] Verify that the turn count updates after a synthetic prompt.
 - [ ] Record the displayed usage estimate.
 - [ ] Check provider-specific usage support.
 
-## 8. Result Classification
+## 9. Result Classification
 
 Use the following statuses:
 
@@ -88,14 +99,14 @@ Use the following statuses:
 - **UNSUPPORTED:** Feature is not supported by the provider or documented implementation.
 - **UNTESTED:** Feature has not been tested or could not be verified.
 
-## 9. Privacy and Safety
+## 10. Privacy and Safety
 
 - Use synthetic conversations and sample code only.
 - Never include real credentials, API keys, or private conversations.
 - Do not send transferred handoff content automatically.
 - Do not expose sensitive information in screenshots or reports.
 
-## 10. Final Review
+## 11. Final Review
 
 - [ ] Record browser and extension versions.
 - [ ] Document reproduction steps for failures.
