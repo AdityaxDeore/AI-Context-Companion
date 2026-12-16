@@ -141,8 +141,9 @@ export default function ContactPage() {
           <form onSubmit={handleSubmit} className="p-6 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-700">Your Full Name</label>
+                <label htmlFor="contact-name" className="text-xs font-semibold text-zinc-700">Your Full Name</label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   placeholder="e.g. Alex Sharma"
@@ -153,8 +154,9 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-zinc-700">Email Address</label>
+                <label htmlFor="contact-email" className="text-xs font-semibold text-zinc-700">Email Address</label>
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   placeholder="you@domain.com"
@@ -166,8 +168,9 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-700">Subject</label>
+              <label htmlFor="contact-subject" className="text-xs font-semibold text-zinc-700">Subject</label>
               <input
+                id="contact-subject"
                 type="text"
                 required
                 placeholder="License assistance, Team inquiry, or Bug report"
@@ -178,8 +181,9 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-700">Message</label>
+              <label htmlFor="contact-message" className="text-xs font-semibold text-zinc-700">Message</label>
               <textarea
+                id="contact-message"
                 required
                 rows={4}
                 placeholder="Describe your inquiry in detail..."
