@@ -39,6 +39,7 @@ import IntroAnimation from "@/components/ui/scroll-morph-hero";
 import ScatteredAbout from "@/components/ui/scattered-about";
 import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
 import { SUPPORT_CONFIG, getVisibleSupportButtons } from "@/lib/support";
+import { getChromeStoreUrl } from "@/lib/chrome-store-url";
 import SupportCheckout from "@/components/SupportCheckout";
 const Compare = dynamic(() => import("@/components/ui/compare").then((m) => m.Compare), { ssr: false });
 const Testimonials3D = dynamic(() => import("@/components/ui/3d-testimonials"), { ssr: false });
@@ -175,12 +176,7 @@ export default function LandingPage() {
     setTimeout(() => setCopiedSnippet(false), 2000);
   };
 
-  const rawStoreUrl =
-    process.env.NEXT_PUBLIC_CHROME_STORE_URL ||
-    "https://chromewebstore.google.com/detail/ai-context-companion/dchpdeefnchcehnjjeggbamkmehhmahp";
-  const CHROME_STORE_URL = rawStoreUrl.includes("utm_source=")
-    ? rawStoreUrl
-    : `${rawStoreUrl}${rawStoreUrl.includes("?") ? "&" : "?"}utm_source=website`;
+  const CHROME_STORE_URL = getChromeStoreUrl("website");
 
   return (
     <div className="relative min-h-screen bg-[#FAFAF8] text-zinc-900 selection:bg-amber-100 selection:text-amber-900 font-sans">
