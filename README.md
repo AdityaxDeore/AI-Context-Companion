@@ -87,7 +87,7 @@ pnpm install
 pnpm run dev
 ```
 
-Load `.output/chrome-mv3` via `chrome://extensions/` (**Developer mode** → **Load unpacked**).
+While `pnpm run dev` is running, open `chrome://extensions/`, enable **Developer mode**, and use **Load unpacked** to select `.output/chrome-mv3-dev`. For a production build (`pnpm run build`), select `.output/chrome-mv3`.
 
 For full setup, testing, landing website, and Remotion video instructions, see:
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
