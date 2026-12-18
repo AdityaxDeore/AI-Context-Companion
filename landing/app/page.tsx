@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -39,6 +39,7 @@ import IntroAnimation from "@/components/ui/scroll-morph-hero";
 import ScatteredAbout from "@/components/ui/scattered-about";
 import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
 import { SUPPORT_CONFIG, getVisibleSupportButtons } from "@/lib/support";
+import { getChromeStoreUrl } from "@/lib/chrome-store-url";
 import SupportCheckout from "@/components/SupportCheckout";
 const Compare = dynamic(() => import("@/components/ui/compare").then((m) => m.Compare), { ssr: false });
 const Testimonials3D = dynamic(() => import("@/components/ui/3d-testimonials"), { ssr: false });
@@ -166,21 +167,25 @@ const faqs = [
 
 export default function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copyResetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [mobileCompareTab, setMobileCompareTab] = useState<"raw" | "capsule">("capsule");
 
-  const handleCopySnippet = () => {
-    navigator.clipboard.writeText("## AI Context Capsule\n🎯 Goal: Multi-model handoff\n⚡ Tokens: 280\n🔒 Secrets: Redacted");
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
+  const handleCopySnippet = async () => {
+    clearTimeout(copyResetTimer.current);
+    setCopyStatus("idle");
+    try {
+      // Throws if the Clipboard API is unavailable or the write is rejected
+      await navigator.clipboard.writeText("## AI Context Capsule\n🎯 Goal: Multi-model handoff\n⚡ Tokens: 280\n🔒 Secrets: Redacted");
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+    clearTimeout(copyResetTimer.current);
+    copyResetTimer.current = setTimeout(() => setCopyStatus("idle"), 2000);
   };
 
-  const rawStoreUrl =
-    process.env.NEXT_PUBLIC_CHROME_STORE_URL ||
-    "https://chromewebstore.google.com/detail/ai-context-companion/dchpdeefnchcehnjjeggbamkmehhmahp";
-  const CHROME_STORE_URL = rawStoreUrl.includes("utm_source=")
-    ? rawStoreUrl
-    : `${rawStoreUrl}${rawStoreUrl.includes("?") ? "&" : "?"}utm_source=website`;
+  const CHROME_STORE_URL = getChromeStoreUrl("website");
 
   return (
     <div className="relative min-h-screen bg-[#FAFAF8] text-zinc-900 selection:bg-amber-100 selection:text-amber-900 font-sans">
@@ -377,8 +382,10 @@ export default function LandingPage() {
                 onClick={handleCopySnippet}
                 className="inline-flex items-center gap-1 text-[10px] font-bold bg-white px-2 py-0.5 rounded border border-emerald-300 text-emerald-800 hover:bg-emerald-50"
               >
-                {copiedSnippet ? <Check className="size-3" /> : <Copy className="size-3" />}
-                {copiedSnippet ? "Copied" : "Copy Sample"}
+                {copyStatus === "copied" ? <Check className="size-3" /> : <Copy className="size-3" />}
+                <span aria-live="polite">
+                  {copyStatus === "copied" ? "Copied" : copyStatus === "failed" ? "Copy failed, retry" : "Copy Sample"}
+                </span>
               </button>
             </div>
           </div>
