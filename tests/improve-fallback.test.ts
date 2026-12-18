@@ -56,7 +56,7 @@ function expectLocalFallback(result: Awaited<ReturnType<typeof improvePrompt>>) 
   expect(result.targetFormat).toBe('markdown');
   expect(result.text).toBe(improveLocal(DRAFT, 'structured', 'chatgpt'));
   expect(result.text).toContain('**Task:**');
-  expect(result.text).toContain('Write a sorting function.');
+  expect(result.text).toContain('Write a sorting function');
 }
 
 function expectProviderWasAsked() {
