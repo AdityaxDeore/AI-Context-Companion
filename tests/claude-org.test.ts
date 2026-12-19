@@ -92,7 +92,7 @@ describe('pickClaudeOrg', () => {
 
   it('ignores the placeholder default id as a preference', () => {
     const pick = pickClaudeOrg([org('default'), org('b')], ['default']);
-    expect(pick.reason).not.toBe('preferred');
+    expect(pick).toMatchObject({ id: 'default', reason: 'first_fallback', ambiguous: true });
   });
 
   it('picks the only organization without ambiguity', () => {
